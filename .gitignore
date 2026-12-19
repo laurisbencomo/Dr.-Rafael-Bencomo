@@ -1,0 +1,12 @@
+# Dependencias y configuración local de despliegue
+node_modules/
+.vercel/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Fotos originales en consulta sin anonimizar (solo se versionan las optimizadas y anonimizadas en images/optimized/)
+images/consulta-*.jpg
+images/consulta-*.jpeg
+images/consulta-*.png

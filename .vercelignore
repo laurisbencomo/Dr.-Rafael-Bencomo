@@ -1,0 +1,17 @@
+# Carpetas de trabajo y documentación interna (no publicar)
+_referencia
+specs
+scripts
+src
+.agents
+AGENTS.md
+MEMORY.md
+package.json
+package-lock.json
+skills-lock.json
+tailwind.config.js
+
+# Fotos originales sin procesar / sin anonimizar (solo se publica images/optimized/)
+images/*.jpg
+images/*.jpeg
+images/*.png

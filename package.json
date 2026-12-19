@@ -1,0 +1,16 @@
+{
+  "name": "dr.-rafael-bencomo",
+  "version": "1.0.0",
+  "description": "Landing page médica del Dr. Rafael Bencomo — Ginecología y Obstetricia en Guatire, Venezuela.",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
+    "images": "node scripts/optimize-images.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.19"
+  }
+}
