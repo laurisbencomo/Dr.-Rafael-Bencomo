@@ -270,11 +270,11 @@
       <!-- Fase 1 + 5: Portada editorial split limpio (azul marino + retrato full-bleed nítido) -->
       <section id="inicio" class="bg-mist">
         <!-- Franja superior protagonista: en móvil foto limpia arriba + texto compacto abajo; en desktop corte split 7/5 -->
-        <div class="relative flex min-h-[540px] flex-col justify-end overflow-hidden bg-navy text-canvas sm:min-h-[600px] lg:grid lg:min-h-[580px] lg:grid-cols-12">
+        <div class="relative flex min-h-[580px] flex-col justify-end overflow-hidden bg-navy text-canvas sm:min-h-[640px] lg:grid lg:min-h-[580px] lg:grid-cols-12">
           <!-- Contenido principal (en móvil compacto abajo sobre la foto; en desktop columna izquierda en navy) -->
-          <div class="relative z-10 flex items-end px-4 pb-12 pt-64 sm:px-6 sm:pb-14 sm:pt-72 lg:col-span-7 lg:items-center lg:justify-end lg:py-20 lg:pl-8 lg:pr-14">
-            <div class="w-full max-w-xl">
-              <h1 class="text-[1.55rem] font-bold leading-[1.14] tracking-[-0.03em] text-canvas sm:text-3xl lg:text-[clamp(2.5rem,1.2rem+3.2vw,3.75rem)] lg:leading-[1.04] lg:tracking-[-0.04em]">
+          <div class="relative z-10 flex items-end px-4 pb-12 pt-72 sm:px-6 sm:pb-14 sm:pt-80 lg:col-span-7 lg:items-center lg:justify-end lg:py-20 lg:pl-8 lg:pr-14">
+            <div class="hero-mobile-text-shadow w-full max-w-xl">
+              <h1 class="text-[1.45rem] font-bold leading-[1.15] tracking-[-0.03em] text-canvas sm:text-3xl lg:text-[clamp(2.5rem,1.2rem+3.2vw,3.75rem)] lg:leading-[1.04] lg:tracking-[-0.04em]">
                 Atiende tus síntomas, tu control anual y tu embarazo con respuestas claras
               </h1>
 
@@ -380,7 +380,7 @@
                     fetchpriority="high"
                     decoding="async"
                     alt="El Dr. Rafael Bencomo, médico ginecólogo-obstetra en Guatire, con bata clínica."
-                    class="h-full w-full object-cover object-[center_18%]"
+                    class="h-full w-full object-cover object-[center_42%] lg:object-[center_18%]"
                   />
                 </picture>
               </div>
@@ -462,45 +462,6 @@
                   />
                 </picture>
               </div>
-
-              <!-- Slide 4: Dr. Rafael Bencomo en consulta -->
-              <div data-carousel-slide class="h-full w-full shrink-0 snap-center">
-                <picture class="block h-full w-full">
-                  <source
-                    type="image/avif"
-                    srcset="
-                      images/optimized/consulta-doctor-640.avif   640w,
-                      images/optimized/consulta-doctor-960.avif   960w,
-                      images/optimized/consulta-doctor-1280.avif 1280w
-                    "
-                    sizes="(max-width: 1023px) 100vw, 45vw"
-                  />
-                  <source
-                    type="image/webp"
-                    srcset="
-                      images/optimized/consulta-doctor-640.webp   640w,
-                      images/optimized/consulta-doctor-960.webp   960w,
-                      images/optimized/consulta-doctor-1280.webp 1280w
-                    "
-                    sizes="(max-width: 1023px) 100vw, 45vw"
-                  />
-                  <img
-                    src="images/optimized/consulta-doctor-960.jpg"
-                    srcset="
-                      images/optimized/consulta-doctor-640.jpg   640w,
-                      images/optimized/consulta-doctor-960.jpg   960w,
-                      images/optimized/consulta-doctor-1280.jpg 1280w
-                    "
-                    sizes="(max-width: 1023px) 100vw, 45vw"
-                    width="960"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    alt="El Dr. Rafael Bencomo durante una consulta médica en Guatire."
-                    class="h-full w-full object-cover object-[center_20%]"
-                  />
-                </picture>
-              </div>
             </div>
 
             <!-- Scrim oscuro suave solo en la parte inferior en móvil (en desktop se oculta) -->
@@ -530,13 +491,6 @@
                 type="button"
                 data-carousel-dot
                 aria-label="Ver foto 3"
-                aria-current="false"
-                class="h-1.5 w-2 rounded-full bg-line-strong transition-all"
-              ></button>
-              <button
-                type="button"
-                data-carousel-dot
-                aria-label="Ver foto 4"
                 aria-current="false"
                 class="h-1.5 w-2 rounded-full bg-line-strong transition-all"
               ></button>
