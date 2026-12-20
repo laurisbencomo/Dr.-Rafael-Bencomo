@@ -144,14 +144,14 @@
     border-color: rgba(255, 255, 255, 0.32);
   }
 
-  /* Scrim inferior solo en móvil para que el texto sobre la foto sea 100% legible sin tapar el rostro */
+  /* Scrim inferior solo en móvil: deja la mitad superior de la foto 100% despejada */
   .hero-mobile-scrim {
     background: linear-gradient(
       180deg,
       rgba(11, 18, 32, 0) 0%,
-      rgba(11, 18, 32, 0.08) 38%,
-      rgba(11, 18, 32, 0.72) 66%,
-      rgba(11, 18, 32, 0.92) 100%
+      rgba(11, 18, 32, 0) 45%,
+      rgba(11, 18, 32, 0.72) 72%,
+      rgba(11, 18, 32, 0.94) 100%
     );
   }
 }
