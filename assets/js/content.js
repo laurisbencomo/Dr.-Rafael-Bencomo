@@ -7,7 +7,7 @@ export const DOCTOR = {
   title: 'Médico ginecólogo-obstetra',
   specialty: 'Ginecología y Obstetricia',
   experienceYears: 33,
-  motto: 'Prevenir es Salud',
+  motto: 'Prevenir es salud',
   rif: 'V-057932364',
   education: [
     {
@@ -39,7 +39,7 @@ export const DOCTOR = {
     openHour: 8,
     closeHour: 12,
     timeZone: 'America/Caracas',
-    summary: 'Lunes, martes y jueves de 8:00 am a 12:00 m',
+    summary: 'Lunes, martes y jueves de 8:00 am a 12:00 pm',
     modality: 'Por orden de llegada, sin cita previa',
   },
   contact: {
@@ -147,9 +147,34 @@ export const AREAS = {
 };
 
 export const STUDIES = [
-  'Ecografía básica',
-  'Citología',
-  'Biopsia cervical y de endometrio',
-  'Tipificación de VPH',
-  'Resolución quirúrgica y hospitalaria',
+  {
+    name: 'Ecografía básica',
+    description: 'Evaluación por ultrasonido para control ginecológico y monitoreo obstétrico.',
+    image: 'estudio-ecografia',
+    alt: 'Equipo de ecografía del consultorio del Dr. Rafael Bencomo',
+  },
+  {
+    name: 'Citología',
+    description: 'Estudio preventivo del cuello uterino para detección temprana de alteraciones.',
+    image: 'estudio-citologia',
+    alt: 'Microscopio y láminas clínicas para estudio de citología',
+  },
+  {
+    name: 'Biopsia cervical y de endometrio',
+    description: 'Toma de muestra de tejido para un diagnóstico ginecológico preciso.',
+    image: 'estudio-biopsia',
+    alt: 'Material diagnóstico estéril para biopsia cervical y de endometrio',
+  },
+  {
+    name: 'Tipificación de VPH',
+    description: 'Prueba diagnóstica para identificar y clasificar el virus del papiloma humano.',
+    image: 'estudio-vph',
+    alt: 'Laboratorio diagnóstico para tipificación de VPH',
+  },
+  {
+    name: 'Resolución quirúrgica y hospitalaria',
+    description: 'Atención de procedimientos quirúrgicos ginecológicos y obstétricos en clínica.',
+    image: 'estudio-quirurgica',
+    alt: 'Quirófano moderno para resolución quirúrgica y hospitalaria',
+  },
 ];

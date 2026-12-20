@@ -5,14 +5,14 @@
 - **Especialidad:** Ginecología y Obstetricia
 - **Título a mostrar:** Médico ginecólogo-obstetra (no usar «María», «Molina» ni «Médico Cirujano»)
 - **Experiencia:** 33 años de servicio
-- **Lema:** «Prevenir es Salud»
+- **Lema:** «Prevenir es salud»
 - **Pregrado:** Universidad de Los Andes (ULA), extensión Valera
 - **Especialización:** IVSS Clínica Maternidad Santa Ana
 - **RIF:** V-057932364 (mostrar solo de forma discreta en el footer)
 
 ## 2. Consultorio, horario y contacto (única sede)
 - **Dirección:** Av. Miranda, sector 4 Esquinas, Edificio Oficentro El Ruedo, Piso 1, Consultorio 1-5, Guatire, Edo. Miranda, Venezuela.
-- **Horario:** Lunes, martes y jueves de 8:00 am a 12:00 m (hora de Venezuela, UTC-4).
+- **Horario:** Lunes, martes y jueves de 8:00 am a 12:00 pm (hora de Venezuela, UTC-4).
 - **Modalidad:** Por orden de llegada (no requiere cita previa).
 - **Preparación previa:** Ninguna.
 - **Sugerencias para la visita:**

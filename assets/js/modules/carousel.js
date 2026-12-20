@@ -67,23 +67,26 @@ export function initCarousel() {
     if (prefersReducedMotion || autoplayTimer) return;
     autoplayTimer = window.setInterval(() => {
       goTo(activeIndex + 1);
-    }, 5500);
+    }, 4000);
   }
 
   prevBtn?.addEventListener('click', () => {
     stopAutoplay();
     goTo(activeIndex - 1);
+    startAutoplay();
   });
 
   nextBtn?.addEventListener('click', () => {
     stopAutoplay();
     goTo(activeIndex + 1);
+    startAutoplay();
   });
 
   dots.forEach((dot, idx) => {
     dot.addEventListener('click', () => {
       stopAutoplay();
       goTo(idx);
+      startAutoplay();
     });
   });
 

@@ -116,11 +116,106 @@ async function processImage(item) {
   }
 }
 
+async function processLogo() {
+  const sourcePath = path.resolve('images/logo-rb.jpg');
+  const crop = { left: 112, top: 100, width: 800, height: 800 };
+
+  const base = sharp(sourcePath).extract(crop);
+
+  await Promise.all([
+    base
+      .clone()
+      .resize(32, 32, { fit: 'cover' })
+      .png({ compressionLevel: 9 })
+      .toFile(path.join(OUTPUT_DIR, 'favicon-32.png')),
+    base
+      .clone()
+      .resize(180, 180, { fit: 'cover' })
+      .png({ compressionLevel: 9 })
+      .toFile(path.join(OUTPUT_DIR, 'favicon-180.png')),
+    base
+      .clone()
+      .resize(160, 160, { fit: 'cover' })
+      .webp({ quality: 88 })
+      .toFile(path.join(OUTPUT_DIR, 'logo-rb-160.webp')),
+    base
+      .clone()
+      .resize(160, 160, { fit: 'cover' })
+      .png({ compressionLevel: 9 })
+      .toFile(path.join(OUTPUT_DIR, 'logo-rb-160.png')),
+    base
+      .clone()
+      .resize(512, 512, { fit: 'cover' })
+      .webp({ quality: 88 })
+      .toFile(path.join(OUTPUT_DIR, 'logo-rb-512.webp')),
+    base
+      .clone()
+      .resize(512, 512, { fit: 'cover' })
+      .png({ compressionLevel: 9 })
+      .toFile(path.join(OUTPUT_DIR, 'logo-rb-512.png')),
+  ]);
+
+  console.log('Generado logo-rb y favicons (32, 160, 180, 512 px)');
+}
+
+const STUDY_IMAGES = [
+  {
+    name: 'estudio-ecografia',
+    source: 'images/consulta-ecografia-pantalla.jpg',
+    topFactor: 0.2,
+    // Barra superior de datos del paciente en el monitor Sony (anonimizada)
+    privacyRects: [{ x: 0.11, y: 0.085, w: 0.56, h: 0.075, angle: 4.5 }],
+  },
+  { name: 'estudio-citologia', source: 'images/estudio-citologia.jpg' },
+  { name: 'estudio-biopsia', source: 'images/estudio-biopsia.jpg' },
+  { name: 'estudio-vph', source: 'images/estudio-vph.jpg' },
+  { name: 'estudio-quirurgica', source: 'images/estudio-quirurgica.jpg' },
+];
+
+async function processStudies() {
+  for (const item of STUDY_IMAGES) {
+    const srcPath = path.resolve(item.source);
+    const meta = await sharp(srcPath).metadata();
+    const srcW = meta.width ?? 1125;
+    const srcH = meta.height ?? 1500;
+    const cropH = Math.min(srcH, Math.round(srcW * 0.75));
+    const topOffset =
+      typeof item.topFactor === 'number'
+        ? Math.max(0, Math.round(srcH * item.topFactor))
+        : Math.max(0, Math.round((srcH - cropH) / 2));
+
+    for (const width of [480, 800]) {
+      const height = Math.round(width * 0.75);
+      const overlay = item.privacyRects?.length
+        ? buildPrivacyOverlay(width, height, item.privacyRects)
+        : null;
+
+      let pipeline = sharp(srcPath)
+        .extract({ left: 0, top: topOffset, width: srcW, height: cropH })
+        .resize(width, height, { fit: 'cover', position: 'center' });
+
+      if (overlay) {
+        pipeline = pipeline.composite([{ input: overlay, top: 0, left: 0 }]);
+      }
+
+      const baseName = path.join(OUTPUT_DIR, `${item.name}-${width}`);
+      await Promise.all([
+        pipeline.clone().avif({ quality: 58, effort: 4 }).toFile(`${baseName}.avif`),
+        pipeline.clone().webp({ quality: 82 }).toFile(`${baseName}.webp`),
+        pipeline.clone().jpeg({ quality: 82, mozjpeg: true }).toFile(`${baseName}.jpg`),
+      ]);
+    }
+    console.log(`Generado ${item.name}-{480,800}.{avif,webp,jpg}`);
+  }
+}
+
 async function run() {
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
   for (const item of IMAGES) {
     await processImage(item);
   }
+  await processLogo();
+  await processStudies();
 }
 
 run().catch((err) => {

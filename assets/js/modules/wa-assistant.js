@@ -39,7 +39,7 @@ const DAY_META = {
 
 /**
  * Calcula la próxima fecha real en hora de Venezuela para un día de consulta (lunes, martes o jueves).
- * Si hoy coincide con ese día y todavía no son las 12:00 m, usa la fecha de hoy; si no, la semana siguiente.
+ * Si hoy coincide con ese día y todavía no son las 12:00 pm, usa la fecha de hoy; si no, la semana siguiente.
  */
 function getNextOccurrence(targetWeekday, nowParts) {
   let diff = (targetWeekday - nowParts.weekday + 7) % 7;
@@ -138,7 +138,7 @@ export function initWaAssistant() {
     } else if (dayDates[state.dia]) {
       const meta = DAY_META[state.dia];
       const occ = dayDates[state.dia];
-      lines.push(`Día estimado de visita: ${meta.label} ${occ.fullDate} (8:00 am a 12:00 m).`);
+      lines.push(`Día estimado de visita: ${meta.label} ${occ.fullDate} (8:00 am a 12:00 pm).`);
     }
 
     lines.push(

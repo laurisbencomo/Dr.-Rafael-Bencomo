@@ -101,3 +101,10 @@
 
 ### 2026-12-18: Ajuste visual de portada en Navy (`#172A4F`)
 - A petición del cliente, se aplicó fondo azul marino (`#172A4F`) en la franja superior de la portada con titular blanco, línea editorial en `raspberry-soft`, botón primario blanco y el carrusel horizontal luminoso en marco blanco; la franja de horario en vivo y consultorio pasó a blanco limpio sobre `mist` para crear una transición natural hacia `#especialista`. CSS recompilado (`assets/styles.css`, 24,8 KB).
+
+### 2026-12-19: Logo oficial, copy orientado a solución, tarjetas de estudios con imagen y portada split automática
+- **Identidad y textos:** se integró el logo oficial «33a RB» recortado y optimizado (`favicon-32.png`, `favicon-180.png`, `logo-rb-{160,512}.{webp,png}`) en favicon, navbar, footer y JSON-LD. Se corrigió `12:00 m` → `12:00 pm` y «Prevenir es Salud» → «Prevenir es salud» en todo el sitio.
+- **Copy y conversión:** portada y secciones reescritas con enfoque problema → solución (*«Atiende tus síntomas, tu control anual y tu embarazo con respuestas claras»*, *«¿Qué necesitas resolver hoy?»*, *«Ven a consulta sin complicaciones»*).
+- **Portada editorial split:** corte limpio 7/5 sobre azul marino (`#172A4F`) con botón de WhatsApp en frambuesa (`#B4235A`) y carrusel horizontal automático a sangre completa (cada 4 s, sin flechas) a la derecha.
+- **Estudios y procedimientos:** cuadrícula de 5 tarjetas visuales (`4:3` AVIF/WebP/JPG) dentro de una franja azul marino `.hero-navy-surface`, usando la nueva foto del monitor de ecografía anonimizada y 4 imágenes clínicas coherentes, con descripción breve pendiente de revisión final del doctor.
+- **Íconos SVG:** añadidos íconos limpios de trazo `1,5 px` (WhatsApp oficial, Instagram, correo, pin, reloj, portapapeles y pestañas del especialista). CSS final: `assets/styles.css` (25,3 KB minificado).

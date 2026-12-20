@@ -143,6 +143,36 @@
     background: rgba(255, 255, 255, 0.17);
     border-color: rgba(255, 255, 255, 0.32);
   }
+
+  /* Fundido editorial corto: deja el rostro y la bata 100% nítidos */
+  .hero-photo-fade {
+    background: linear-gradient(
+      180deg,
+      rgba(23, 42, 79, 0) 0%,
+      rgba(23, 42, 79, 0) 68%,
+      rgba(23, 42, 79, 0.72) 88%,
+      #172A4F 100%
+    );
+  }
+
+  @media (min-width: 1024px) {
+    .hero-photo-fade {
+      background:
+        linear-gradient(
+          90deg,
+          #172A4F 0%,
+          rgba(23, 42, 79, 0.68) 9%,
+          rgba(23, 42, 79, 0.16) 20%,
+          rgba(23, 42, 79, 0) 32%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(23, 42, 79, 0) 0%,
+          rgba(23, 42, 79, 0) 86%,
+          rgba(23, 42, 79, 0.32) 100%
+        );
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

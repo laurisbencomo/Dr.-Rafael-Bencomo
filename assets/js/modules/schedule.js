@@ -123,8 +123,8 @@ export function getScheduleStatus(customDate = null) {
   if (isConsultDay && minutesNow >= openMinutes && minutesNow < closeMinutes) {
     return {
       state: 'open',
-      headline: 'Consulta abierta hasta las 12:00 m',
-      shortLabel: 'Consulta abierta hasta las 12:00 m',
+      headline: 'Consulta abierta hasta las 12:00 pm',
+      shortLabel: 'Consulta abierta hasta las 12:00 pm',
       detail: 'Atención hoy por orden de llegada en el Oficentro El Ruedo.',
       now,
     };
@@ -135,7 +135,7 @@ export function getScheduleStatus(customDate = null) {
       state: 'today_before',
       headline: 'Hoy hay consulta desde las 8:00 am',
       shortLabel: 'Hoy hay consulta desde las 8:00 am',
-      detail: 'De 8:00 am a 12:00 m por orden de llegada, sin cita previa.',
+      detail: 'De 8:00 am a 12:00 pm por orden de llegada, sin cita previa.',
       now,
     };
   }
@@ -149,7 +149,7 @@ export function getScheduleStatus(customDate = null) {
     state: 'closed',
     headline: `Próxima consulta: ${formattedNext}`,
     shortLabel: `Próxima consulta: ${next ? `${next.weekdayName} ${next.day}, 8:00 am` : '8:00 am'}`,
-    detail: 'Consulta lunes, martes y jueves de 8:00 am a 12:00 m, por orden de llegada.',
+    detail: 'Consulta lunes, martes y jueves de 8:00 am a 12:00 pm, por orden de llegada.',
     now,
     next,
   };

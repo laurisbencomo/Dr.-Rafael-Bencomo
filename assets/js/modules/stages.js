@@ -153,30 +153,94 @@ export function initStages() {
     });
   });
 
-  // Render de la lista de estudios (solo nombres, sin descripciones)
+  // Render de la cuadrícula de tarjetas de estudios (imagen 4:3 + solo nombre + acceso a WhatsApp)
   if (studiesListEl) {
     studiesListEl.replaceChildren();
-    STUDIES.forEach((studyName, idx) => {
+    STUDIES.forEach((study) => {
       const li = document.createElement('li');
-      li.className = idx === STUDIES.length - 1 ? 'bg-canvas md:col-span-2' : 'bg-canvas';
+      li.className = 'flex';
 
       const link = document.createElement('a');
-      link.href = buildWhatsAppUrl(`Hola, quisiera información sobre ${studyName}.`);
+      link.href = buildWhatsAppUrl(`Hola, quisiera información sobre ${study.name}.`);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.className =
-        'group flex h-full min-h-[52px] items-center justify-between gap-4 bg-canvas px-6 py-4 transition-colors hover:bg-mist';
+        'group flex w-full flex-col overflow-hidden rounded-bento border border-white/15 bg-canvas transition-colors hover:border-raspberry-soft';
+
+      const mediaWrap = document.createElement('div');
+      mediaWrap.className = 'aspect-[4/3] w-full overflow-hidden bg-mist';
+
+      const picture = document.createElement('picture');
+
+      const avifSource = document.createElement('source');
+      avifSource.type = 'image/avif';
+      avifSource.srcset = `images/optimized/${study.image}-480.avif 480w, images/optimized/${study.image}-800.avif 800w`;
+      avifSource.sizes = '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 240px';
+
+      const webpSource = document.createElement('source');
+      webpSource.type = 'image/webp';
+      webpSource.srcset = `images/optimized/${study.image}-480.webp 480w, images/optimized/${study.image}-800.webp 800w`;
+      webpSource.sizes = '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 240px';
+
+      const img = document.createElement('img');
+      img.src = `images/optimized/${study.image}-480.jpg`;
+      img.srcset = `images/optimized/${study.image}-480.jpg 480w, images/optimized/${study.image}-800.jpg 800w`;
+      img.sizes = '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 240px';
+      img.width = 480;
+      img.height = 360;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = study.alt;
+      img.className = 'h-full w-full object-cover';
+
+      picture.append(avifSource, webpSource, img);
+      mediaWrap.appendChild(picture);
+
+      const body = document.createElement('div');
+      body.className = 'flex flex-1 flex-col justify-between gap-3 p-4';
+
+      const textGroup = document.createElement('div');
 
       const nameSpan = document.createElement('span');
-      nameSpan.className = 'text-[0.975rem] font-medium text-ink';
-      nameSpan.textContent = studyName;
+      nameSpan.className = 'block text-[0.95rem] font-semibold leading-snug tracking-tight text-ink';
+      nameSpan.textContent = study.name;
+
+      const descSpan = document.createElement('p');
+      descSpan.className = 'mt-1.5 text-xs leading-relaxed text-slate';
+      descSpan.textContent = study.description;
+
+      textGroup.append(nameSpan, descSpan);
 
       const actionSpan = document.createElement('span');
       actionSpan.className =
-        'shrink-0 type-ui text-slate transition-colors group-hover:text-raspberry group-focus-visible:text-raspberry';
-      actionSpan.textContent = 'Consultar';
+        'inline-flex items-center gap-1.5 type-ui text-slate transition-colors group-hover:text-raspberry group-focus-visible:text-raspberry';
 
-      link.append(nameSpan, actionSpan);
+      const waIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      waIcon.setAttribute('aria-hidden', 'true');
+      waIcon.setAttribute('viewBox', '0 0 24 24');
+      waIcon.setAttribute('fill', 'none');
+      waIcon.setAttribute('stroke', 'currentColor');
+      waIcon.setAttribute('stroke-width', '1.5');
+      waIcon.setAttribute('stroke-linecap', 'round');
+      waIcon.setAttribute('stroke-linejoin', 'round');
+      waIcon.setAttribute('class', 'h-3.5 w-3.5 shrink-0');
+
+      const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p1.setAttribute('d', 'M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21');
+      const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p2.setAttribute(
+        'd',
+        'M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1'
+      );
+      waIcon.append(p1, p2);
+
+      const actionLabel = document.createElement('span');
+      actionLabel.textContent = 'Consultar';
+
+      actionSpan.append(waIcon, actionLabel);
+
+      body.append(textGroup, actionSpan);
+      link.append(mediaWrap, body);
       li.appendChild(link);
       studiesListEl.appendChild(li);
     });
