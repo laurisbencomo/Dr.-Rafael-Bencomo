@@ -269,27 +269,27 @@
     <main id="contenido">
       <!-- Fase 1 + 5: Portada editorial split limpio (azul marino + retrato full-bleed nítido) -->
       <section id="inicio" class="bg-mist">
-        <!-- Franja superior protagonista a ancho completo (corte limpio sin difuminado) -->
-        <div class="relative overflow-hidden bg-navy text-canvas lg:grid lg:min-h-[580px] lg:grid-cols-12">
-          <!-- Contenido principal a la izquierda sobre el azul marino -->
-          <div class="flex items-center px-4 py-12 sm:px-6 sm:py-14 lg:col-span-7 lg:justify-end lg:py-20 lg:pl-8 lg:pr-14">
+        <!-- Franja superior protagonista: en móvil foto de fondo a pantalla completa con texto encima; en desktop corte split 7/5 -->
+        <div class="relative flex min-h-[580px] flex-col justify-end overflow-hidden bg-navy text-canvas sm:min-h-[640px] lg:grid lg:min-h-[580px] lg:grid-cols-12">
+          <!-- Contenido principal (en móvil sobre la parte inferior de la foto; en desktop columna izquierda en navy) -->
+          <div class="relative z-10 flex items-end px-4 pb-12 pt-52 sm:px-6 sm:pb-14 sm:pt-60 lg:col-span-7 lg:items-center lg:justify-end lg:py-20 lg:pl-8 lg:pr-14">
             <div class="w-full max-w-xl">
               <h1 class="type-display text-canvas">
                 Atiende tus síntomas, tu control anual y tu embarazo con respuestas claras
               </h1>
 
-              <p class="mt-5 max-w-prose border-l-2 border-raspberry-soft pl-4 text-fog sm:text-[1.125rem]">
+              <p class="mt-4 max-w-prose border-l-2 border-raspberry-soft pl-4 text-canvas/90 sm:mt-5 sm:text-[1.125rem] lg:text-fog">
                 Desde infecciones, dolor pélvico o cambios hormonales hasta el seguimiento completo
                 de tu embarazo con ecografía. Criterio médico cercano y oportuno con el Dr. Rafael
                 Bencomo en Guatire.
               </p>
 
-              <p class="mt-4 type-ui text-canvas/90">
+              <p class="mt-3.5 type-ui text-canvas/90">
                 Dr. Rafael Bencomo — Médico ginecólogo-obstetra, <span class="tabular text-raspberry-soft">33 años de servicio</span>
               </p>
 
               <!-- Botones principales -->
-              <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
                 <a
                   href="#ubicacion"
                   class="inline-flex items-center justify-center gap-2 rounded-control bg-canvas px-6 py-3.5 type-ui text-ink transition-colors hover:bg-mist"
@@ -334,13 +334,13 @@
             </div>
           </div>
 
-          <!-- Carrusel horizontal a sangre completa a la derecha (sin cajas ni velo encima) -->
+          <!-- Carrusel horizontal: fondo completo en móvil (con scrim inferior legible) y columna derecha nítida en desktop -->
           <div
             data-hero-carousel
             role="region"
             aria-roledescription="carousel"
             aria-label="Galería del Dr. Rafael Bencomo y su consulta"
-            class="relative h-[400px] w-full overflow-hidden border-t border-navy-line sm:h-[480px] lg:col-span-5 lg:h-auto lg:border-l lg:border-t-0"
+            class="absolute inset-0 h-full w-full overflow-hidden lg:relative lg:inset-auto lg:col-span-5 lg:border-l lg:border-navy-line"
           >
             <div
               data-carousel-track
@@ -503,9 +503,12 @@
               </div>
             </div>
 
+            <!-- Scrim oscuro suave solo en la parte inferior en móvil (en desktop se oculta) -->
+            <div aria-hidden="true" class="hero-mobile-scrim pointer-events-none absolute inset-0 lg:hidden"></div>
+
             <!-- Indicadores discretos en la parte inferior -->
             <div
-              class="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-ink/55 px-3 py-1.5 backdrop-blur"
+              class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-ink/55 px-3 py-1.5 backdrop-blur lg:bottom-4"
               role="group"
               aria-label="Seleccionar foto"
             >
