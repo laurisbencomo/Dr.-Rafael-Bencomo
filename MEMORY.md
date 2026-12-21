@@ -51,7 +51,7 @@
 ## 6. Pendientes por confirmar / integrar
 - [x] Perfil confirmado: **Perfil 21**.
 - [x] Integrar la foto profesional real del doctor (optimizada en `images/optimized/` en 640, 960 y 1280 px, AVIF/WebP/JPG; recorte 4:5, tono frío y fundido al `ink`).
-- [ ] ⏳ Reemplazar el mapa por el `<iframe>` real de Google Maps del Oficentro El Ruedo (el cliente enviará el enlace exacto).
+- [x] Reemplazar el mapa por el `<iframe>` real de Google Maps del Oficentro El Ruedo (`https://maps.app.goo.gl/PEpNQcKPeWyYcApq7`).
 - [x] Stack definido: **HTML + Tailwind 3 compilado + JS vanilla (ES modules)**. Sin React.
 - [x] Paleta definida: **azul oscuro + frambuesa** (`#0B1220` / `#172A4F` + acento `#B4235A`). Tipografía: Plus Jakarta Sans.
 
