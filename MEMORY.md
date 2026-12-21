@@ -56,6 +56,6 @@
 - [x] Paleta definida: **azul oscuro + frambuesa** (`#0B1220` / `#172A4F` + acento `#B4235A`). Tipografía: Plus Jakarta Sans.
 
 ## 7. Estado actual
-- **Fase:** Todas las fases (0 a 5) completadas y verificadas en Chrome en 360, 390, 768, 1024, 1280 y 1440 px con 0 errores (`assets/styles.css` 24,6 KB minificado). Carrusel horizontal de 4 fotos reales en portada (con monitores de ecógrafo anonimizados), balance de color `mist`/`canvas`/`navy`, barra inferior fija móvil y SEO/JSON-LD `Physician` listos para entrega.
+- **Fase:** Todas las fases (0 a 5) completadas y verificadas en Chrome en 360, 390, 768, 1024, 1280 y 1440 px con 0 errores (`assets/styles.css` 24,6 KB minificado). Carrusel horizontal de 4 fotos reales en portada (con monitores de ecógrafo anonimizados), balance de color `mist`/`canvas`/`navy`, barra inferior fija móvil y SEO técnico listo para indexación (`robots.txt`, `sitemap.xml`, `canonical`, `og:url` y URLs absolutas en JSON-LD `Physician` apuntando a `https://dr-rafael-bencomo.vercel.app/`).
 - **Documentos de seguimiento:** `specs/V-01/` a `specs/V-05/` (planes y checklists), `specs/specs.md` (bitácora).
 - **Respaldo:** export original en `_referencia/index.stitch.html`.

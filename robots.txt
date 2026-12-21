@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dr-rafael-bencomo.vercel.app/sitemap.xml
